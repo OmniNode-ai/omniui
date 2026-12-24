@@ -12,6 +12,7 @@ name: KB Doc Gate
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     branches: [main]
 
 concurrency:
@@ -23,6 +24,7 @@ permissions:
 
 jobs:
   kb-doc-gate:
+    if: ${{ !github.event.pull_request.draft }}
     uses: OmniNode-ai/omniclaude/.github/workflows/kb-doc-gate-reusable.yml@fcb1a9047e65c97f2577cafbc392f202afa57d36
     with:
       mode: strict
