@@ -18,6 +18,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   merge_group:
 
 permissions:
@@ -25,7 +26,8 @@ permissions:
 
 jobs:
   canonical-file-shape:
-    name: Canonical File Shape (OMN-21332)
+    if: ${{ !github.event.pull_request.draft }}
+    name: ${{ github.event.pull_request.draft && 'Canonical File Shape (OMN-21332) (draft, not run)' || 'Canonical File Shape (OMN-21332)' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
