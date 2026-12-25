@@ -46,7 +46,7 @@ repos:
   # this public repository adds no self-hosted CI job (CI twin of the placement hook is the
   # runs-on label in .github/workflows).
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: 3f33be0d5364ab56ff4e5cb858a830bd9c475dfb # dev-20261029044430-3f33be0d5364
+    rev: 7225d4e68f40bee5479da77262ebd25b6e1f7372 # dev-20261225082526-7225d4e68f40
     hooks:
       - id: check-hook-writes
         require_serial: true
