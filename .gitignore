@@ -20,3 +20,6 @@ storybook-static/
 # Test / coverage
 coverage/
 .pytest_cache/
+
+# Validator reports written by the omnibase_core pre-commit hooks
+.onex_state/
