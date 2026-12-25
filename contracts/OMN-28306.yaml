@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 OmniNode.ai Inc.
+# SPDX-License-Identifier: MIT
+schema_version: "1.0.0"
+ticket_id: OMN-28306
+title: "omniui moves its omnibase_core hook revs back inside the dependency-pin bound"
+summary: >-
+  The omnibase_core hook rev in .pre-commit-config.yaml moves to dev-20261225082526-7225d4e68f40, and .gitignore covers
+  the report files the newer check-hook-writes hook writes. This change delivers AC4 only.
+delivers: [AC4]
+is_seam_ticket: false
+interface_change: false
+interfaces_touched: []
+requirements:
+  - id: req-omn28306-omniui-hook-rev
+    statement: The omniui omnibase_core hook revs are inside the bound and the whole hook set passes.
+    acceptance:
+      - id: AC4
+        statement: "AC4: every omnibase_core hook rev in omniui .pre-commit-config.yaml is fewer than 10 release tags behind and pre-commit run --all-files passes at the pull request head -- falsifier: pre-commit run --all-files on a lab host exits non-zero, or a rev line still has 10 or more newer release tags"
+evidence_requirements:
+  - kind: manual
+    description: Run the whole hook set on a lab host at the pull request head and count the release tags newer than the pinned rev.
+    command: PRE_COMMIT_NO_CONCURRENCY=1 pre-commit run --all-files
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: dod-omn28306-ac4-hooks-pass
+    description: The pinned rev is the moved one and the whole hook set passes. The release tag count is read on a lab host.
+    source: manual
+    binds_ac: [AC4]
+    checks:
+      - check_type: command
+        check_value: "grep -q 'rev: 7225d4e68f40bee5479da77262ebd25b6e1f7372' .pre-commit-config.yaml && npm ci --silent && PRE_COMMIT_NO_CONCURRENCY=1 pre-commit run --all-files"
+        cwd: .
